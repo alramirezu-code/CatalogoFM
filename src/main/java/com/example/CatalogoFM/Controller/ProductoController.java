@@ -38,13 +38,13 @@ public class ProductoController {
         return ResponseEntity.ok(nuevoProducto);
     }
 
-    @PutMapping("/actualizarproducto/{id}")
+    @PutMapping("/actualizarproducto/{idproducto}")
     public void actualizarProducto(@PathVariable Long idproducto, @RequestBody Producto producto) {
-        productoRepository.deleteById(idproducto);
+        producto.setIdproducto(idproducto);
         productoRepository.save(producto);
     }
 
-    @DeleteMapping("/productosEliminar/{id}")
+    @DeleteMapping("/productosEliminar/{idproducto}")
     void deleteEmployee(@PathVariable Long idproducto) {
 
         productoRepository.deleteById(idproducto);

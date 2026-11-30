@@ -43,7 +43,7 @@ public class CategoriaController {
 
     @PutMapping("/actualizarCategoria/{idcategoria}")
     public void actualizarProducto(@PathVariable Long idcategoria, @RequestBody Categoria categoria) {
-        categoriaRepository.deleteById(idcategoria);
+        categoria.setIdcategoria(idcategoria);
         categoriaRepository.save(categoria);
     }
 
